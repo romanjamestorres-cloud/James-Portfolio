@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>James Torres – Upwork Profile Sample</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #111831;
+      --text: #e9eefb;
+      --muted: #b7c1e1;
+      --brand: #5b8cff;
+      --brand-2: #8a5bff;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --border: #223058;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+      --radius: 16px;
+    }
+    [data-theme="light"] {
+      --bg: #f5f7ff;
+      --card: #ffffff;
+      --text: #0e132f;
+      --muted: #404967;
+      --brand: #3b82f6;
+      --brand-2: #7c3aed;
+      --border: #e6e9f5;
+      --shadow: 0 10px 24px rgba(17, 24, 51, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(91,140,255,.25), transparent 60%),
+                  radial-gradient(1000px 700px at -10% 10%, rgba(124,58,237,.18), transparent 60%),
+                  var(--bg);
+      line-height: 1.55;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 28px 20px 80px; }
+
+    /* Header */
+    header {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(59,130,246,.12), rgba(124,58,237,.12));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .eyebrow { font-size: 14px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 8px 0 4px; font-size: 34px; letter-spacing: -.02em; }
+    .subtitle { font-size: 16px; color: var(--muted); }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 22px; }
+    .badge {
+      padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.02));
+      font-size: 13px; color: var(--text);
+    }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); text-decoration: none; font-weight: 600;
+      transition: transform .05s ease; box-shadow: var(--shadow);
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); border: none; color: white; }
+    .btn.ghost { background: transparent; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+    .stat { background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.02)); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .stat h3 { margin: 0; font-size: 24px; }
+    .stat p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+
+    /* Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { padding: 8px 12px; border-radius: 10px; font-size: 13px; border: 1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(0,0,0,.02)); }
+
+    /* Lists */
+    ul.clean { margin: 10px 0 0 0; padding-left: 18px; }
+    ul.clean > li { margin: 8px 0; }
+
+    /* Section titles */
+    .section-title { display: flex; align-items: center; justify-content: space-between; margin: 34px 0 12px; }
+    .section-title h2 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+    .section-title p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 20px; }
+    .timeline:before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+    .tl-item { position: relative; margin: 0 0 18px 0; }
+    .tl-item:before { content: ""; position: absolute; left: -1px; top: 6px; width: 14px; height: 14px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); border-radius: 50%; border: 2px solid var(--card); }
+
+    /* Footer */
+    footer { text-align: center; color: var(--muted); margin-top: 38px; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      header { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div style="display:flex; justify-content: flex-end; gap:12px; margin-bottom: 12px;">
+      <button class="btn ghost" id="themeBtn" aria-label="Toggle theme">Toggle theme</button>
+      <a class="btn ghost" href="#contact">Contact</a>
+    </div>
+
+    <header>
+      <section class="hero">
+        <div class="eyebrow">Upwork Profile</div>
+        <h1>James Torres</h1>
+        <p class="subtitle">Making Lead Flow Simple for Real Estate Investors • Zapier & CRM Integration Specialist • Freelance Tech & Customer Service Support</p>
+        <div class="badges">
+          <span class="badge">Supporting 100+ REI clients</span>
+          <span class="badge">CRM: REsimpli • GHL • Podio</span>
+          <span class="badge">Timezone: United States (PST)</span>
+          <span class="badge">Response: under 24h</span>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="https://www.upwork.com/freelancers/~012f8f0f5068cb4fb2">Hire on Upwork</a
+        </div>
+        <div class="stats">
+          <div class="stat"><h3>100+</h3><p>Real estate investors supported</p></div>
+          <div class="stat"><h3>3–5x</h3><p>Faster lead routing after cleanup</p></div>
+          <div class="stat"><h3>99.9%</h3><p>Zap success rate on active zaps</p></div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h3 style="margin-top:0">Quick Summary</h3>
+        <p>I set up clean lead flow from call centers and landing pages into your CRM, fix broken automations, and keep your ops running.</p>
+        <div style="height:10px"></div>
+        <strong>Skills</strong>
+        <div class="chips" style="margin-top:8px">
+          <span class="chip">Zapier</span>
+          <span class="chip">Webhooks</span>
+          <span class="chip">REsimpli</span>
+          <span class="chip">GoHighLevel</span>
+          <span class="chip">Podio</span>
+          <span class="chip">Airtable</span>
+          <span class="chip">HubSpot</span>
+          <span class="chip">Make (Integromat)</span>
+          <span class="chip">Slack</span>
+          <span class="chip">Gmail</span>
+        </div>
+        <div style="height:12px"></div>
+        <strong>What you get</strong>
+        <ul class="clean">
+          <li>Error-free lead capture into your CRM</li>
+          <li>Clear naming and folders for zaps</li>
+          <li>Log + alert setup for failures</li>
+          <li>Short Loom walkthrough at handoff</li>
+        </ul>
+      </aside>
+    </header>
+
+    <section id="services" class="section">
+      <div class="section-title">
+        <h2>Services</h2>
+        <p>Pick what you need. I adapt to your stack.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="margin-top:0">CRM Integration</h3>
+          <p>Connect forms, call centers, and lead vendors into REsimpli, GHL, Podio, or HubSpot with clean fields and tags.</p>
+          <ul class="clean">
+            <li>Lead source + campaign tracking</li>
+            <li>Duplicate checks and merge rules</li>
+            <li>Round-robin or territory routing</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Zapier Automation</h3>
+          <p>Build and fix zaps with webhooks, filters, and paths to keep leads moving and teams notified.</p>
+          <ul class="clean">
+            <li>Error handling and retries</li>
+            <li>Audit log + Slack alerts</li>
+            <li>Loom SOPs for your team</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Ongoing Support</h3>
+          <p>Proactive monitoring and quick fixes. I keep your automations healthy as campaigns change.</p>
+          <ul class="clean">
+            <li>Weekly check and update</li>
+            <li>New vendor onboarding</li>
+            <li>Priority response window</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="section-title">
+        <h2>Case Studies</h2>
+        <p>Results from recent work.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h4 style="margin:0 0 6px">REI wholesaler • REsimpli</h4>
+          <p style="margin:0 0 8px; color:var(--muted)">Lead intake cleanup + webhook routing</p>
+          <ul class="clean">
+            <li>Cut duplicate leads by 85%</li>
+            <li>New lead-to-call under 2 minutes</li>
+            <li>Added source + campaign tags</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4 style="margin:0 0 6px">Multi-market investor • GHL</h4>
+          <p style="margin:0 0 8px; color:var(--muted)">Zapier rebuild with error alerts</p>
+          <ul class="clean">
+            <li>99.9% success rate over 60 days</li>
+            <li>Slack alerts with retry link</li>
+            <li>Simple SOP video for VA team</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4 style="margin:0 0 6px">Podio shop • Airtable</h4>
+          <p style="margin:0 0 8px; color:var(--muted)">Vendor intake + dedupe logic</p>
+          <ul class="clean">
+            <li>Merged 12 sources into one flow</li>
+            <li>Reduced manual fixes to zero</li>
+            <li>Weekly report for owners</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Process</h2>
+        <p>Simple steps from first call to handoff.</p>
+      </div>
+      <div class="grid-4 grid-3" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:18px;">
+        <div class="card">
+          <h3 style="margin-top:0">1. Check</h3>
+          <p>Review your current flow, tools, and goals. Quick audit and plan.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">2. Build</h3>
+          <p>Set fields, tags, and zaps. Use clear naming and folders.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">3. Test</h3>
+          <p>Run sample leads. Fix edge cases. Add alerts and logs.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">4. Handoff</h3>
+          <p>Record Loom. Share SOP. Agree on support window.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Testimonials</h2>
+        <p>Short notes from clients.</p>
+      </div>
+      <div class="grid-3">
+        <blockquote class="card" cite="#">
+          "Our leads hit the right pipeline every time now. Simple and clean."
+          <footer style="margin-top:8px; color:var(--muted)">— Garrett G., Investor</footer>
+        </blockquote>
+        <blockquote class="card" cite="#">
+          "Zap fixes in hours, not days. The Loom SOP helped my team a lot."
+          <footer style="margin-top:8px; color:var(--muted)">— Cynthia F., Acquisitions</footer>
+        </blockquote>
+        <blockquote class="card" cite="#">
+          "We stopped losing leads. Clear reports each week."
+          <footer style="margin-top:8px; color:var(--muted)">— Steve & Jake G.</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="section-title">
+        <h2>Availability</h2>
+        <p>Project or hourly. I adapt to your timelines.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top:0">Let’s work</h3>
+          <ul class="clean">
+            <li>Start with a 30‑minute call</li>
+            <li>Short trial task if you prefer</li>
+            <li>Time tracking on Upwork</li>
+          </ul>
+          <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn primary" href="#">Hire on Upwork</a>
+            <a class="btn" href="mailto:james.torres@example.com?subject=Upwork%20Inquiry">Email me</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Key details</h3>
+          <ul class="clean">
+            <li>PHT working hours with US overlap</li>
+            <li>Secure credential handling</li>
+            <li>Weekly updates with Loom</li>
+          </ul>
+          <div style="height:8px"></div>
+          <strong>Tools I use</strong>
+          <div class="chips" style="margin-top:8px">
+            <span class="chip">Loom</span>
+            <span class="chip">Notion</span>
+            <span class="chip">ClickUp</span>
+            <span class="chip">Google Sheets</span>
+            <span class="chip">Slack</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© <span id="year"></span> James Torres • Upwork Profile Sample</p>
+    </footer>
+  </div>
+
+  <script>
+    const y = document.getElementById('year'); y.textContent = new Date().getFullYear();
+    const btn = document.getElementById('themeBtn');
+    btn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+    });
+  </script>
+</body>
+</html>
